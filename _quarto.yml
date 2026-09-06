@@ -1,0 +1,20 @@
+project:
+  type: default
+
+format:
+  revealjs:
+    theme: default
+    transition: fade
+    slide-number: true
+    smaller: true
+
+filters:
+  - quiz
+
+quiz:
+  primary-color: "#28c76f"
+  secondary-color: "#7367f0"
+  question-background: theme
+  answer-background: theme
+  answer-style: cards
+  show-progress: true

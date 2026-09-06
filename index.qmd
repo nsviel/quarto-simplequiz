@@ -1,1 +1,91 @@
+---
+title: "Quiz with Quarto"
+subtitle: "One question followed by one or more answer slides"
+author: "Quiz extension demonstration"
+---
 
+## How it works
+
+Write a question and its answer sections inside a single `.quiz` block. The extension creates one question slide followed by as many answer slides as needed.
+
+```text
+::: {.quiz}
+
+## Which country produces the most coffee?
+
+- [Brazil]{.correct}
+- Vietnam
+- Colombia
+- Ethiopia
+
+## Answer: Brazil
+
+Brazil is the world’s largest coffee producer.
+
+## What do the data show?
+
+#| echo: false
+plot_coffee_production(data)
+
+
+## How was this calculated?
+
+We grouped the observations by country and summed annual production.
+
+:::
+```
+
+<!-- Quiz 1 -->
+::: {.quiz}
+
+## Which country produces the most coffee?
+
+- [Brazil]{.correct}
+- Vietnam
+- Colombia
+- Ethiopia
+
+## Answer: Brazil
+
+Brazil is the world’s largest coffee producer.
+
+## What do the data show?
+
+![Estimated coffee production by country](assets/coffee-production.svg){.r-stretch}
+
+## How was this calculated?
+
+We grouped the observations by country and summed annual production.
+
+:::
+
+<!-- Quiz 2 -->
+::: {.quiz}
+
+## Which measure is most resistant to outliers?
+
+- Mean
+- [Median]{.correct}
+- Variance
+- Range
+
+## Answer: the median
+
+The median depends on the rank of the observations rather than their distance from other values.
+
+$$
+\operatorname{med}(2, 3, 4, 100) = 3.5
+$$
+
+## How was this calculated?
+
+```python
+values = [2, 3, 4, 100]
+median(values)
+```
+
+## Why not the mean?
+
+The mean is strongly pulled upward by the value 100.
+
+:::
