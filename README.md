@@ -4,43 +4,9 @@ This extension transforms each `.quiz` block in a Reveal.js presentation into on
 
 ## Installation
 
-### Local installation
-
-Copy the complete `_extensions/quiz` directory into the root of your Quarto project. Keep the directory structure unchanged:
-
-```text
-your-project/
-├── _extensions/
-│   └── quiz/
-│       ├── _extension.yml
-│       ├── quiz.lua
-│       └── quiz.css
-├── _quarto.yml
-└── presentation.qmd
-```
-
-Enable the extension and the Reveal.js format in `_quarto.yml`:
-
-```yaml
-format:
-  revealjs:
-    theme: default
-
-filters:
-  - quiz
-```
-
-No JavaScript, npm package, server, or database is required. Python, R, or Julia is only required when the presentation contains executable cells for that language.
-
-### Installation from a published repository
-
-When the extension is hosted in a Quarto-compatible GitHub repository, install it from the root of your project with:
-
 ```bash
-quarto add ORGANIZATION/REPOSITORY
+quarto add nsviel/quarto-simplequiz
 ```
-
-Replace `ORGANIZATION/REPOSITORY` with the repository path. Quarto downloads the extension into `_extensions`; then confirm that the filter is enabled with `filters: [quiz]` in `_quarto.yml`.
 
 ## Usage
 
