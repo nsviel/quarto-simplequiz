@@ -1,54 +1,38 @@
-# Quarto `quiz` extension
+# Simple Quiz for Quarto
 
-This extension transforms each `.quiz` block in a Reveal.js presentation into one question slide followed by one or more answer slides.
+Turn a `.quiz` block in a Reveal.js presentation into a question slide followed by one or more answer slides. Requires Quarto 1.4 or later as declared by the extension.
 
-## Installation
+Install the extension in your Quarto project.
 
-```bash
+```sh
 quarto add nsviel/quarto-simplequiz
 ```
 
-## Usage
+Add the `quiz` filter to your document and write a quiz as shown below. The first level-two heading starts the question. Each following level-two heading starts an answer slide. Mark the correct choice with `.correct` to reveal its highlight on the next step.
 
-The project already loads the extension in `_quarto.yml`:
-
-```yaml
+````markdown
+---
 format: revealjs
 filters:
   - quiz
-```
+---
 
-Write the question and all answer sections inside a single `.quiz` block. The first level-2 heading starts the question. Every subsequent level-2 heading starts a new answer slide.
-
-````markdown
 ::: {.quiz}
+## Which measure is most resistant to outliers?
 
-## Which country produces the most coffee?
+- Mean
+- [Median]{.correct}
+- Range
 
-- [Brazil]{.correct}
-- Vietnam
-- Colombia
-- Ethiopia
+## Answer
 
-## Answer: Brazil
-
-Brazil is the world’s largest coffee producer.
-
-## What do the data show?
-
-```{python}
-#| echo: false
-plot_coffee_production(data)
-```
-
-## How was this calculated?
-
-We grouped the observations by country and summed annual production.
-
+The median depends on rank.
 :::
 ````
 
-This example creates four consecutive slides: one question slide and three answer slides. With multiple answer slides, their generated labels are `Answer 1 · 1/3`, `Answer 1 · 2/3`, and `Answer 1 · 3/3`.
+See [index.qmd](index.qmd) for the full demonstration. Run `quarto render index.qmd` from this repository to view it locally.
+
+## Quiz behavior
 
 Mark the correct choice with `[choice]{.correct}`. The extension automatically adds a Reveal.js fragment to that choice: all cards remain visible initially, then the correct card is highlighted and receives a ✓ when you advance once. If no choice has `.correct`, the question slide has no answer-reveal fragment.
 
@@ -103,8 +87,6 @@ Each `.quiz` must contain:
 
 Any additional level-2 heading creates another answer slide. Rendering stops with a clear error when the question or first answer heading is missing, or when content appears before the question heading.
 
-## Rendering
+## License
 
-```bash
-quarto render
-```
+The original extension code is distributed under the [MIT license](LICENSE). The rendered demonstration includes Quarto resources and [Reveal.js](https://github.com/hakimel/reveal.js), distributed under their respective upstream terms. Third-party libraries and fonts retain their own licenses. The bundled Reveal.js fonts include notices for [League Gothic](index_files/libs/revealjs/dist/theme/fonts/league-gothic/LICENSE) and [Source Sans Pro](index_files/libs/revealjs/dist/theme/fonts/source-sans-pro/LICENSE).
